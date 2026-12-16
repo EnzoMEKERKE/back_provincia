@@ -10,6 +10,8 @@ RUN apt-get update \
     && docker-php-ext-install intl pdo_pgsql opcache \
     && rm -rf /var/lib/apt/lists/*
 
+RUN docker-php-ext-install pdo_mysql
+
 # Apache lit le port fourni par Render au démarrage.
 RUN echo 'Listen ${PORT}' > /etc/apache2/ports.conf \
     && printf '%s\n' \
